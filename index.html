@@ -1,431 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rodrigo Beierstdt — Engenharia de Software</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --bg:        #09080f;
-            --surface:   #100e1a;
-            --surface2:  #15122200;
-            --border:    #211d30;
-            --border2:   #2e2845;
-            --text:      #9b94b8;
-            --white:     #ede9f8;
-            --purple:    #a78bfa;
-            --purple2:   #7c3aed;
-            --purple-soft: rgba(167,139,250,.1);
-            --purple-glow: rgba(124,58,237,.25);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        /* ── HEADER ── */
-        header {
-            position: sticky; top: 0; z-index: 50;
-            background: rgba(9,8,15,.88);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
-        }
-        .header-inner {
-            max-width: 1020px; margin: 0 auto;
-            padding: 0 2rem; height: 62px;
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .logo {
-            font-family: 'Syne', sans-serif;
-            font-size: 1rem; font-weight: 700;
-            color: var(--white); letter-spacing: -.01em;
-        }
-        nav { display: flex; align-items: center; gap: 2rem; }
-        nav a {
-            font-size: .82rem; font-weight: 500; letter-spacing: .02em;
-            color: var(--text); text-decoration: none; transition: color .2s;
-        }
-        nav a:hover { color: var(--white); }
-        .nav-icons { display: flex; gap: .85rem; }
-        .nav-icons a { color: var(--text); display: flex; transition: color .2s; }
-        .nav-icons a:hover { color: var(--purple); }
-        .nav-icons svg { width: 18px; height: 18px; }
-
-        /* ── HERO ── */
-        .hero-wrap {
-            max-width: 1020px; margin: 0 auto;
-            padding: 6rem 2rem 5rem;
-        }
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 190px;
-            gap: 3.5rem; align-items: center;
-        }
-
-        .status {
-            display: inline-flex; align-items: center; gap: .45rem;
-            font-size: .76rem; font-weight: 500; color: var(--text);
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: .28rem .85rem; border-radius: 20px;
-            margin-bottom: 2rem; letter-spacing: .02em;
-        }
-        .status-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: #86efac; box-shadow: 0 0 6px #86efac;
-            animation: blink 2.5s ease-in-out infinite;
-        }
-        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
-
-        h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(2.6rem, 5.8vw, 4rem);
-            font-weight: 800; color: var(--white);
-            line-height: 1.08; letter-spacing: -.03em;
-            margin-bottom: 1.2rem;
-        }
-        h1 span { color: var(--purple); }
-
-        .hero-sub {
-            font-size: 1rem; font-weight: 400;
-            color: var(--text); max-width: 440px;
-            line-height: 1.75; margin-bottom: 2.25rem;
-        }
-        .hero-sub strong { color: var(--white); font-weight: 500; }
-
-        .hero-actions { display: flex; gap: .85rem; flex-wrap: wrap; }
-
-        .btn-primary {
-            display: inline-flex; align-items: center; gap: .5rem;
-            padding: .65rem 1.5rem;
-            background: var(--purple2); color: #fff;
-            font-family: 'Inter', sans-serif;
-            font-size: .86rem; font-weight: 600;
-            border-radius: 8px; text-decoration: none;
-            box-shadow: 0 0 24px var(--purple-glow);
-            transition: background .2s, transform .15s, box-shadow .2s;
-        }
-        .btn-primary:hover {
-            background: #6d28d9;
-            box-shadow: 0 0 36px var(--purple-glow);
-            transform: translateY(-2px);
-        }
-        .btn-primary svg { width: 14px; height: 14px; }
-
-        .btn-ghost {
-            display: inline-flex; align-items: center; gap: .5rem;
-            padding: .65rem 1.5rem;
-            border: 1px solid var(--border2); color: var(--text);
-            font-family: 'Inter', sans-serif;
-            font-size: .86rem; font-weight: 500;
-            border-radius: 8px; text-decoration: none;
-            transition: border-color .2s, color .2s;
-        }
-        .btn-ghost:hover { border-color: var(--purple); color: var(--white); }
-
-        /* avatar */
-        .avatar-box {
-            position: relative; width: 190px; height: 190px; flex-shrink: 0;
-        }
-        .avatar-box::before {
-            content: ''; position: absolute; inset: -3px; border-radius: 20px;
-            background: linear-gradient(135deg, var(--purple2), transparent 55%);
-        }
-        .avatar-box img {
-            position: relative; width: 100%; height: 100%;
-            object-fit: cover; border-radius: 17px; display: block;
-            border: 2px solid var(--bg);
-        }
-
-        /* ── PAGE ── */
-        .page {
-            max-width: 1020px; margin: 0 auto;
-            padding: 0 2rem 6rem;
-            display: flex; flex-direction: column; gap: 1.6rem;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px; padding: 2.25rem 2.5rem;
-        }
-        .sec-label {
-            font-size: .68rem; font-weight: 600; color: var(--purple);
-            letter-spacing: .14em; text-transform: uppercase; margin-bottom: .35rem;
-        }
-        .sec-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.3rem; font-weight: 700;
-            color: var(--white); margin-bottom: 1.4rem;
-        }
-
-        /* sobre */
-        .sobre-body { font-size: .96rem; color: var(--text); line-height: 1.9; max-width: 680px; }
-        .sobre-body strong { color: var(--white); font-weight: 500; }
-
-        /* skills */
-        .skills-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
-        .skill {
-            font-size: .8rem; font-weight: 500; color: var(--text);
-            background: rgba(255,255,255,.03); border: 1px solid var(--border);
-            padding: .27rem .8rem; border-radius: 6px;
-            transition: border-color .2s, color .2s;
-        }
-        .skill:hover { border-color: var(--purple); color: var(--white); }
-
-        /* projetos */
-        .proj-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
-            gap: .95rem;
-        }
-        .proj-card {
-            background: var(--bg); border: 1px solid var(--border);
-            border-radius: 12px; overflow: hidden;
-            text-decoration: none; display: flex; flex-direction: column;
-            transition: border-color .22s, transform .22s, box-shadow .22s;
-        }
-        .proj-card:hover {
-            border-color: rgba(167,139,250,.35);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0,0,0,.45);
-        }
-        .proj-card img { width: 100%; height: 152px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
-        .proj-body { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
-        .proj-name { font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 700; color: var(--white); margin-bottom: .28rem; }
-        .proj-desc { font-size: .83rem; color: var(--text); line-height: 1.65; flex: 1; }
-        .proj-tags { margin-top: .8rem; display: flex; gap: .32rem; flex-wrap: wrap; }
-        .proj-tag {
-            font-size: .67rem; font-weight: 600; color: var(--purple);
-            background: var(--purple-soft); padding: .12rem .5rem; border-radius: 4px;
-        }
-        .proj-note {
-            text-align: center; font-size: .83rem; color: var(--text);
-            opacity: .4; margin-top: 1.3rem;
-        }
-
-        /* timeline */
-        .timeline { display: flex; flex-direction: column; }
-        .tl-row { display: grid; grid-template-columns: 150px 1px 1fr; gap: 0 1.75rem; }
-        .tl-date { font-size: .76rem; font-weight: 500; color: var(--text); opacity: .5; text-align: right; padding-top: .2rem; line-height: 1.5; }
-        .tl-spine { display: flex; flex-direction: column; align-items: center; }
-        .tl-dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: var(--purple); box-shadow: 0 0 8px var(--purple-glow); margin-top: .25rem; }
-        .tl-dot.edu { background: #60a5fa; box-shadow: 0 0 8px rgba(96,165,250,.3); }
-        .tl-line { flex: 1; width: 1px; background: var(--border); margin: 6px 0; }
-        .tl-content { padding-bottom: 2.2rem; }
-        .tl-role { font-family: 'Syne', sans-serif; font-size: .97rem; font-weight: 700; color: var(--white); margin-bottom: .12rem; }
-        .tl-company { font-size: .8rem; color: var(--text); opacity: .6; margin-bottom: .7rem; }
-        .tl-list { padding-left: 1rem; }
-        .tl-list li { font-size: .87rem; color: var(--text); line-height: 1.75; margin-bottom: .18rem; list-style: disc; }
-        .tl-list li::marker { color: var(--purple); }
-        .tl-plain { font-size: .87rem; color: var(--text); line-height: 1.75; }
-
-        /* footer */
-        footer { border-top: 1px solid var(--border); padding: 2rem 2rem; text-align: center; }
-        footer p { font-size: .82rem; color: var(--text); opacity: .45; }
-        footer a { color: var(--purple); text-decoration: none; opacity: 1; }
-        footer a:hover { text-decoration: underline; }
-
-        /* fade */
-        .fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
-        .fade.on { opacity: 1; transform: none; }
-
-        /* responsive */
-        @media (max-width: 680px) {
-            .hero-grid { grid-template-columns: 1fr; }
-            .avatar-box { width: 120px; height: 120px; order: -1; }
-            .tl-row { grid-template-columns: 1px 1fr; }
-            .tl-date { display: none; }
-            .card { padding: 1.5rem 1.25rem; }
-        }
-    </style>
-</head>
-<body>
-
-<header>
-    <div class="header-inner">
-        <span class="logo">Rodrigo Beierstdt</span>
-        <nav>
-            <a href="#sobre">Sobre</a>
-            <a href="#skills">Skills</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#experiencia">Experiência</a>
-        </nav>
-        <div class="nav-icons">
-            <a href="https://github.com/RodrigoBeierstdt" target="_blank" aria-label="GitHub">
-                <svg fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57v-2.19c-3.345.72-4.05-.18-4.05-.18-.54-1.35-1.32-1.71-1.32-1.71-1.08-.735.075-.72.075-.72 1.2.085 1.83.615 1.83.615 1.065 1.83 2.785 1.3 3.475.995.105-.77.41-1.3.75-1.59-2.655-.3-5.45-1.32-5.45-5.91 0-1.31.465-2.38 1.235-3.22-.12-.3-.535-1.52.12-3.18 0 0 1.005-.32 3.3.615 1.005-.28 2.065-.42 3.12-.42s2.115.14 3.12.42c2.295-.935 3.3-.615 3.3-.615.655 1.66.24 2.88.12 3.18.77.84 1.235 1.91 1.235 3.22 0 4.59-2.8 5.6-5.47 5.9.42.36.81 1.09.81 2.22v3.29c0 .315.225.675.83.57C20.57 21.795 24 17.31 24 12c0-6.63-5.37-12-12-12z" clip-rule="evenodd"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/rodrigo-beierstdt-7327ab322" target="_blank" aria-label="LinkedIn">
-                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.77 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0zM7.2 20.4H3.8V9.3h3.4v11.1zM5.5 7.8c-1.09 0-1.97-.88-1.97-1.97S4.41 3.86 5.5 3.86s1.97.88 1.97 1.97S6.59 7.8 5.5 7.8zm14.9 12.6h-3.4v-5.6c0-1.34-.48-2.27-1.72-2.27-1.25 0-1.99.85-2.32 1.68-.12.29-.14.69-.14 1.1v5.09H9.4s.04-10.12 0-11.1h3.4v1.54c.45-.66 1.25-1.6 3.06-1.6 2.23 0 3.9 1.46 3.9 4.6v6.66z"/></svg>
-            </a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fafafa">
+    <title>Rodrigo Beierstdt — Desenvolvimento de software</title>
+    <meta name="description" content="Portfólio de Rodrigo Beierstdt. Desenvolvimento de software em formação, com foco em Python, backend e automação. Curitiba, Brasil.">
+    <meta property="og:title" content="Rodrigo Beierstdt — Portfólio">
+    <meta property="og:description" content="Python, backend e automação. Conheça minha trajetória, meus estudos e meus projetos.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+      <nav class="shell header-grid" aria-label="Navegação principal">
+        <a class="wordmark" href="#inicio" aria-label="Rodrigo Beierstdt, início">rb<span>.</span></a>
+        <div class="location">Curitiba, Brasil<br><span>Desenvolvimento de software</span></div>
+        <div class="nav-links">
+          <a href="#trabalho">Trabalho</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#formacao">Formação</a>
         </div>
-    </div>
-</header>
+        <a class="header-contact" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-<div class="hero-wrap">
-    <div class="hero-grid">
-        <div>
-            <div class="status">
-                <span class="status-dot"></span>
-                Disponível para estágio
+    <main id="conteudo">
+      <section class="hero shell" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-main grid-four">
+          <div class="hero-note">
+            <span class="index-label">Portfólio / 2026</span>
+            <p>Curiosidade para aprender.<br>Vontade de construir.</p>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">Desenvolvedor em formação</p>
+            <h1 id="hero-title">Rodrigo<br>Beierstdt<span class="accent">.</span></h1>
+            <p class="hero-description">Python, backend e automação.<br>Construindo minha trajetória em engenharia de software, um projeto de cada vez.</p>
+            <a class="text-link hero-link" href="#projetos">Explore meus projetos <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-bottom grid-four">
+          <span class="index-label">Foco atual</span>
+          <span>Python & backend</span>
+          <span>Automação de processos</span>
+          <a class="text-link align-right" href="https://github.com/RodrigoBeierstdt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section shell" id="trabalho" aria-labelledby="work-title">
+        <div class="section-heading grid-four">
+          <span class="index-label section-number">01 / Experiência</span>
+          <p class="section-aside">Tecnologia no dia a dia</p>
+          <h2 id="work-title">Trabalho</h2>
+        </div>
+        <article class="experience grid-four ruled-row">
+          <p class="row-period">Fev. 2024 — Jun. 2026</p>
+          <div>
+            <h3>Parati<br>Empreendimentos</h3>
+            <p class="secondary-label">Automação de processos</p>
+          </div>
+          <div class="row-description">
+            <p>Experiência com rotinas internas, organização de dados operacionais e financeiros e automação de tarefas com planilhas.</p>
+            <p>Uma aproximação prática entre tecnologia e operação: entender a rotina, organizar a informação e reduzir trabalho manual.</p>
+          </div>
+          <div class="tags align-right" aria-label="Áreas de atuação"><span>Automação</span><span>Excel</span><span>Dados</span></div>
+        </article>
+        <div class="work-note grid-four">
+          <p class="index-label">O que levo dessa experiência</p>
+          <p class="work-takeaway">Antes de escrever código,<br><span>entender o problema.</span></p>
+        </div>
+      </section>
+
+      <section class="section shell" id="projetos" aria-labelledby="projects-title">
+        <div class="section-heading grid-four">
+          <span class="index-label section-number">02 / Projetos</span>
+          <p class="section-aside">Aprender fazendo</p>
+          <h2 id="projects-title">Ideias em prática</h2>
+        </div>
+        <div class="projects-list">
+          <details class="project" id="alugaja">
+            <summary class="project-summary grid-four">
+              <span class="project-index">01 <span class="status">Protótipo</span></span>
+              <span class="project-name">AlugaJá<span class="project-kind">Interface web</span></span>
+              <span class="project-description">Um estudo de interface para uma plataforma de aluguel, com navegação entre telas em uma única página.</span>
+              <span class="project-action"><span class="project-stack">HTML · CSS · JavaScript</span><span class="expand-icon" aria-hidden="true">+</span></span>
+            </summary>
+            <div class="project-body grid-four">
+              <span class="index-label detail-label">Sobre o projeto</span>
+              <div class="project-detail-content">
+                <div><h3>O ponto de partida</h3><p>Explorar a experiência de uma plataforma de aluguel em um protótipo local, com áreas de início, entrada, relatos e contato.</p></div>
+                <div><h3>O que está no escopo</h3><p>Navegação em uma única página e formulários demonstrativos. É um protótipo de interface, sem autenticação ou processamento real dos formulários.</p></div>
+                <div><h3>O aprendizado</h3><p>Estrutura de páginas, organização do conteúdo e interação com JavaScript — da ideia à primeira versão navegável.</p></div>
+              </div>
             </div>
-            <h1>Rodrigo<br><span>Beierstdt</span></h1>
-            <p class="hero-sub">
-                Estudante de Engenharia de Software na PUC-PR, focado em
-                <strong>desenvolvimento back-end</strong> com Java e Python.
-                Construindo projetos reais enquanto busco minha primeira oportunidade na área.
-            </p>
-            <div class="hero-actions">
-                <a href="https://drive.google.com/uc?export=download&id=12GYBmbgMlk-_SqZxA51izIXUc5FRS_Br"
-                   download target="_blank" class="btn-primary">
-                    <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 11.586V3a1 1 0 112 0v8.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-                    Baixar currículo
-                </a>
-                <a href="mailto:rodrigobeierstdtcosta@gmail.com" class="btn-ghost">Entrar em contato</a>
+          </details>
+          <details class="project" id="inteligencia-financeira">
+            <summary class="project-summary grid-four">
+              <span class="project-index">02 <span class="status">Estudo</span></span>
+              <span class="project-name">Inteligência<br>financeira<span class="project-kind">Dados & visualização</span></span>
+              <span class="project-description">Um projeto de estudo voltado à organização de dados financeiros e à apresentação de informações em um dashboard.</span>
+              <span class="project-action"><span class="project-stack">Python · Streamlit</span><span class="expand-icon" aria-hidden="true">+</span></span>
+            </summary>
+            <div class="project-body grid-four">
+              <span class="index-label detail-label">Sobre o projeto</span>
+              <div class="project-detail-content">
+                <div><h3>A proposta</h3><p>Explorar como dados de planilhas podem virar informações mais fáceis de consultar, usando Python e uma interface com Streamlit.</p></div>
+                <div><h3>O foco do estudo</h3><p>Manipulação de dados, indicadores e visualizações. Um espaço para conectar programação a problemas de gestão financeira.</p></div>
+                <div><h3>Contexto</h3><p>Projeto pessoal de aprendizado que conecta meu interesse por automação à organização de informações financeiras.</p></div>
+              </div>
             </div>
-        </div>
-        <div class="avatar-box">
-            <img src="foto/oiii.png" alt="Foto do Rodrigo">
-        </div>
-    </div>
-</div>
-
-<main class="page">
-
-    <section id="sobre" class="card fade">
-        <p class="sec-label">Sobre mim</p>
-        <h2 class="sec-title">Quem eu sou</h2>
-        <p class="sobre-body">
-            Estou no início da minha trajetória como desenvolvedor, mas não fico parado esperando — aprendo construindo. Minha maior afinidade é com o <strong>back-end</strong>: lógica, APIs, banco de dados, fluxo de dados. Trabalho principalmente com <strong>Java</strong> e <strong>Python</strong>, e estou evoluindo pra frameworks como <strong>Spring Boot</strong> e <strong>FastAPI</strong>.<br><br>
-            Paralelamente à faculdade, trabalho como gestor de dados numa construtora, onde aprendi na prática a lidar com informação de forma responsável e a automatizar o que dá pra automatizar. Quero um estágio onde eu possa crescer de verdade e contribuir com uma equipe de verdade.
-        </p>
-    </section>
-
-    <section id="skills" class="card fade">
-        <p class="sec-label">Habilidades técnicas</p>
-        <h2 class="sec-title">O que sei usar</h2>
-        <div class="skills-wrap">
-            <span class="skill">Java</span>
-            <span class="skill">Python</span>
-            <span class="skill">POO</span>
-            <span class="skill">FastAPI</span>
-            <span class="skill">Java Swing</span>
-            <span class="skill">Pandas</span>
-            <span class="skill">SQL</span>
-            <span class="skill">HTML5 & CSS3</span>
-            <span class="skill">Tailwind CSS</span>
-            <span class="skill">Git & GitHub</span>
-            <span class="skill">Lógica de Programação</span>
-        </div>
-    </section>
-
-    <section id="projetos" class="fade">
-        <p class="sec-label">Projetos</p>
-        <h2 class="sec-title" style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:1.4rem;">O que já construí</h2>
-        <div class="proj-grid">
-
-            <a href="https://github.com/RodrigoBeierstdt/CalculadoraSwing" target="_blank" class="proj-card">
-                <img src="foto/calculadora.png" alt="Calculadora">
-                <div class="proj-body">
-                    <p class="proj-name">Calculadora — Java Swing</p>
-                    <p class="proj-desc">Interface gráfica funcional feita do zero com Swing.</p>
-                    <div class="proj-tags"><span class="proj-tag">Java</span><span class="proj-tag">Swing</span></div>
-                </div>
-            </a>
-
-            <a href="https://github.com/RodrigoBeierstdt/Biblioteca" target="_blank" class="proj-card">
-                <img src="foto/biblioteca.png" alt="Biblioteca">
-                <div class="proj-body">
-                    <p class="proj-name">Sistema de Biblioteca</p>
-                    <p class="proj-desc">Sistema de locação e devolução de livros com POO aplicado.</p>
-                    <div class="proj-tags"><span class="proj-tag">Java</span><span class="proj-tag">POO</span></div>
-                </div>
-            </a>
-
-            <a href="https://github.com/RodrigoBeierstdt/ProjetoSteam" target="_blank" class="proj-card">
-                <img src="foto/steam.png" alt="Steam">
-                <div class="proj-body">
-                    <p class="proj-name">Verificação de Jogos Steam</p>
-                    <p class="proj-desc">Consumo da API da Steam para consulta e listagem de jogos.</p>
-                    <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">FastAPI</span><span class="proj-tag">Pandas</span></div>
-                </div>
-            </a>
-
-            <a href="https://github.com/RodrigoBeierstdt/DashboardFinancas" target="_blank" class="proj-card">
-                <img src="foto/dashboard.png" alt="Dashboard">
-                <div class="proj-body">
-                    <p class="proj-name">Dashboard de Finanças</p>
-                    <p class="proj-desc">Análise e visualização de dados financeiros com Python.</p>
-                    <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Pandas</span></div>
-                </div>
-            </a>
-
-        </div>
-        <p class="proj-note">API REST com Spring Boot em desenvolvimento — em breve aqui.</p>
-    </section>
-
-    <section id="experiencia" class="card fade">
-        <p class="sec-label">Trajetória</p>
-        <h2 class="sec-title">Experiência & Formação</h2>
-        <div class="timeline">
-
-            <div class="tl-row">
-                <div class="tl-date">2024 — hoje</div>
-                <div class="tl-spine">
-                    <div class="tl-dot"></div>
-                    <div class="tl-line"></div>
-                </div>
-                <div class="tl-content">
-                    <p class="tl-role">Gestor de Dados</p>
-                    <p class="tl-company">Construtora Parati LTDA.</p>
-                    <ul class="tl-list">
-                        <li>Manutenção de banco de dados de funcionários — horários, pagamentos, treinamentos.</li>
-                        <li>Automatização de processos internos com Excel, reduzindo retrabalho em ~20%.</li>
-                        <li>Análise de indicadores de RH para apoio em decisões internas.</li>
-                    </ul>
-                </div>
+          </details>
+          <details class="project" id="pc-builder">
+            <summary class="project-summary grid-four">
+              <span class="project-index">03 <span class="status planned">Planejado</span></span>
+              <span class="project-name">PC Builder<span class="project-kind">Python & regras de negócio</span></span>
+              <span class="project-description">Uma ideia para ajudar a montar um PC de acordo com orçamento e uso, verificando a compatibilidade entre as peças.</span>
+              <span class="project-action"><span class="project-stack">Python</span><span class="expand-icon" aria-hidden="true">+</span></span>
+            </summary>
+            <div class="project-body grid-four">
+              <span class="index-label detail-label">Próximo projeto</span>
+              <div class="project-detail-content">
+                <div><h3>O problema</h3><p>Escolher componentes compatíveis e equilibrar desempenho e orçamento exige comparar várias informações ao mesmo tempo.</p></div>
+                <div><h3>A primeira versão planejada</h3><p>Um programa de terminal, com peças cadastradas manualmente, cálculo do valor total e regras de compatibilidade entre processador e placa-mãe.</p></div>
+                <div><h3>Evolução prevista</h3><p>Depois da primeira versão, a ideia é explorar uma API, comparação de preços de lojas e assistência de IA.</p></div>
+              </div>
             </div>
-
-            <div class="tl-row">
-                <div class="tl-date">2025 — hoje</div>
-                <div class="tl-spine">
-                    <div class="tl-dot edu"></div>
-                </div>
-                <div class="tl-content">
-                    <p class="tl-role">Engenharia de Software</p>
-                    <p class="tl-company">PUC-PR — Pontificia Universidade Católica do Paraná</p>
-                    <p class="tl-plain">Foco em desenvolvimento de sistemas, arquitetura de software e boas práticas de engenharia.</p>
-                </div>
-            </div>
-
+          </details>
         </div>
-    </section>
+        <div class="projects-footer grid-four"><p>Protótipos, estudos e próximos passos.</p><a class="text-link" href="https://github.com/RodrigoBeierstdt" target="_blank" rel="noopener noreferrer">Conheça meu GitHub <span aria-hidden="true">↗</span></a></div>
+      </section>
 
-</main>
+      <section class="section shell" id="formacao" aria-labelledby="education-title">
+        <div class="section-heading grid-four">
+          <span class="index-label section-number">03 / Formação</span>
+          <p class="section-aside">Base técnica, aprendizado contínuo</p>
+          <h2 id="education-title">Em construção.<br>Por escolha.</h2>
+        </div>
+        <article class="education-row grid-four ruled-row">
+          <p class="row-period">Graduação em andamento</p>
+          <div><h3>Engenharia<br>de Software</h3><p class="secondary-label">FIAP · Em andamento</p></div>
+          <p class="row-description">Base em programação com Java e Python, orientação a objetos, banco de dados, desenvolvimento web e modelagem de processos.</p>
+          <p class="row-category align-right">Graduação</p>
+        </article>
+        <article class="education-row grid-four ruled-row">
+          <p class="row-period">Foco atual</p>
+          <div><h3>Python &<br>fundamentos</h3><p class="secondary-label">Estudo independente</p></div>
+          <p class="row-description">Aprofundamento em lógica de programação, estruturas de dados e resolução de problemas. Aprendizado orientado à prática e a projetos próprios.</p>
+          <p class="row-category align-right">Aprendizado contínuo</p>
+        </article>
+        <article class="education-row grid-four ruled-row">
+          <p class="row-period">Comunicação</p>
+          <h3>Português<br>& inglês</h3>
+          <p class="row-description">Fluência nos dois idiomas para estudar, consultar documentação e colaborar com pessoas de diferentes contextos.</p>
+          <p class="row-category align-right">Idiomas</p>
+        </article>
+      </section>
 
-<footer>
-    <p>&copy; 2025 Rodrigo Beierstdt &nbsp;·&nbsp; <a href="mailto:rodrigobeierstdtcosta@gmail.com">rodrigobeierstdtcosta@gmail.com</a></p>
-</footer>
+      <section class="contact-section" id="contato" aria-labelledby="contact-title">
+        <div class="shell">
+          <div class="grid-four contact-heading">
+            <span class="index-label">04 / Contato</span>
+            <p class="section-aside">A próxima conversa pode ser um começo.</p>
+            <div class="contact-copy"><h2 id="contact-title">Vamos construir<br>algo juntos<span class="accent">?</span></h2><p>Quer conversar sobre uma oportunidade, um projeto ou trocar uma ideia sobre tecnologia?</p></div>
+          </div>
+          <div class="grid-four contact-links">
+            <span class="index-label">Me encontre por aqui</span>
+            <div class="social-links"><a class="text-link" href="https://github.com/RodrigoBeierstdt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/rodrigo-beierstdt-7327ab322" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+            <a class="email-link" href="mailto:rodrigobeierstdtcosta@gmail.com">rodrigobeierstdtcosta<wbr>@gmail.com <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-<script>
-    const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
-        });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.fade').forEach(el => io.observe(el));
-</script>
-</body>
+    <footer class="site-footer shell grid-four">
+      <p>© <span id="year">2026</span> Rodrigo Beierstdt</p>
+      <p>Curitiba, Brasil</p>
+      <p>Feito com intenção. Sempre em evolução.</p>
+      <a class="text-link align-right" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
 </html>
