@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fafafa">
     <title>Rodrigo Beierstdt — Desenvolvimento de software</title>
-    <meta name="description" content="Portfólio de Rodrigo Beierstdt. Desenvolvimento de software em formação, com foco em Python, backend e automação. Curitiba, Brasil.">
+    <meta name="description" content="Portfólio de Rodrigo Beierstdt. Estudante de Ciência da Computação na FIAP, com foco em Python, Java, C#, AWS e backend. Curitiba, Brasil.">
     <meta property="og:title" content="Rodrigo Beierstdt — Portfólio">
-    <meta property="og:description" content="Python, backend e automação. Conheça minha trajetória, meus estudos e meus projetos.">
+    <meta property="og:description" content="Ciência da Computação na FIAP. Python, Java, C# e AWS. Conheça meus projetos e baixe meu currículo.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -38,16 +38,17 @@
             <p>Curiosidade para aprender.<br>Vontade de construir.</p>
           </div>
           <div class="hero-copy">
-            <p class="eyebrow">Desenvolvedor em formação</p>
+            <p class="eyebrow">Ciência da Computação · FIAP</p>
             <h1 id="hero-title">Rodrigo<br>Beierstdt<span class="accent">.</span></h1>
-            <p class="hero-description">Python, backend e automação.<br>Construindo minha trajetória em engenharia de software, um projeto de cada vez.</p>
+            <p class="hero-description">Python, Java, C# e AWS.<br>Construindo minha trajetória em engenharia de software, um projeto de cada vez.</p>
             <a class="text-link hero-link" href="#projetos">Explore meus projetos <span aria-hidden="true">↓</span></a>
+            <a class="text-link hero-link" style="margin-left:1.5rem" href="./Curriculo-Rodrigo-Beierstdt.pdf" download>Baixar currículo (PDF) <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero-bottom grid-four">
           <span class="index-label">Foco atual</span>
-          <span>Python & backend</span>
-          <span>Automação de processos</span>
+          <span>Python, Java & C#</span>
+          <span>Backend & AWS</span>
           <a class="text-link align-right" href="https://github.com/RodrigoBeierstdt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </section>
@@ -55,20 +56,20 @@
       <section class="section shell" id="trabalho" aria-labelledby="work-title">
         <div class="section-heading grid-four">
           <span class="index-label section-number">01 / Experiência</span>
-          <p class="section-aside">Tecnologia no dia a dia</p>
+          <p class="section-aside">Projeto para cliente</p>
           <h2 id="work-title">Trabalho</h2>
         </div>
         <article class="experience grid-four ruled-row">
-          <p class="row-period">Fev. 2024 — Jun. 2026</p>
+          <p class="row-period">Freelance · Em desenvolvimento</p>
           <div>
-            <h3>Parati<br>Empreendimentos</h3>
-            <p class="secondary-label">Automação de processos</p>
+            <h3>MIMA</h3>
+            <p class="secondary-label">Marketplace de design de interiores</p>
           </div>
           <div class="row-description">
-            <p>Experiência com rotinas internas, organização de dados operacionais e financeiros e automação de tarefas com planilhas.</p>
-            <p>Uma aproximação prática entre tecnologia e operação: entender a rotina, organizar a informação e reduzir trabalho manual.</p>
+            <p>Plataforma, feita para um cliente, que conecta clientes de design de interiores a estudantes e novos profissionais de arquitetura, começando por Curitiba.</p>
+            <p>MVP full-stack com cadastro e login, busca com filtros, portfólios, chat com moderação (bloqueia envio de telefone, Instagram e mídia), contratação, pagamento, avaliações e painel administrativo, sobre banco MySQL.</p>
           </div>
-          <div class="tags align-right" aria-label="Áreas de atuação"><span>Automação</span><span>Excel</span><span>Dados</span></div>
+          <div class="tags align-right" aria-label="Tecnologias"><span>Full-stack</span><span>MySQL</span><span>Cliente real</span></div>
         </article>
         <div class="work-note grid-four">
           <p class="index-label">O que levo dessa experiência</p>
@@ -83,9 +84,25 @@
           <h2 id="projects-title">Ideias em prática</h2>
         </div>
         <div class="projects-list">
-          <details class="project" id="alugaja">
+          <details class="project" id="financebro-ai">
             <summary class="project-summary grid-four">
               <span class="project-index">01 <span class="status">Protótipo</span></span>
+              <span class="project-name">FinanceBro AI<span class="project-kind">App de finanças com IA</span></span>
+              <span class="project-description">Um app de finanças pessoais em que você registra gastos conversando, como “gastei 30 no mercado”.</span>
+              <span class="project-action"><span class="project-stack">PWA · IA · JavaScript</span><span class="expand-icon" aria-hidden="true">+</span></span>
+            </summary>
+            <div class="project-body grid-four">
+              <span class="index-label detail-label">Sobre o projeto</span>
+              <div class="project-detail-content">
+                <div><h3>A proposta</h3><p>Inspirado nos bots de finanças do WhatsApp: registrar gastos em linguagem natural, sem formulários.</p></div>
+                <div><h3>O que faz</h3><p>Interpreta a frase, categoriza o gasto automaticamente com IA e guarda os dados no próprio dispositivo (localStorage).</p></div>
+                <div><h3>Formato</h3><p>PWA instalável no celular, com modo claro e escuro.</p></div>
+              </div>
+            </div>
+          </details>
+          <details class="project" id="alugaja">
+            <summary class="project-summary grid-four">
+              <span class="project-index">02 <span class="status">Protótipo</span></span>
               <span class="project-name">AlugaJá<span class="project-kind">Interface web</span></span>
               <span class="project-description">Um estudo de interface para uma plataforma de aluguel, com navegação entre telas em uma única página.</span>
               <span class="project-action"><span class="project-stack">HTML · CSS · JavaScript</span><span class="expand-icon" aria-hidden="true">+</span></span>
@@ -101,7 +118,7 @@
           </details>
           <details class="project" id="inteligencia-financeira">
             <summary class="project-summary grid-four">
-              <span class="project-index">02 <span class="status">Estudo</span></span>
+              <span class="project-index">03 <span class="status">Estudo</span></span>
               <span class="project-name">Inteligência<br>financeira<span class="project-kind">Dados & visualização</span></span>
               <span class="project-description">Um projeto de estudo voltado à organização de dados financeiros e à apresentação de informações em um dashboard.</span>
               <span class="project-action"><span class="project-stack">Python · Streamlit</span><span class="expand-icon" aria-hidden="true">+</span></span>
@@ -117,7 +134,7 @@
           </details>
           <details class="project" id="pc-builder">
             <summary class="project-summary grid-four">
-              <span class="project-index">03 <span class="status planned">Planejado</span></span>
+              <span class="project-index">04 <span class="status planned">Planejado</span></span>
               <span class="project-name">PC Builder<span class="project-kind">Python & regras de negócio</span></span>
               <span class="project-description">Uma ideia para ajudar a montar um PC de acordo com orçamento e uso, verificando a compatibilidade entre as peças.</span>
               <span class="project-action"><span class="project-stack">Python</span><span class="expand-icon" aria-hidden="true">+</span></span>
@@ -142,9 +159,9 @@
           <h2 id="education-title">Em construção.<br>Por escolha.</h2>
         </div>
         <article class="education-row grid-four ruled-row">
-          <p class="row-period">Graduação em andamento</p>
-          <div><h3>Engenharia<br>de Software</h3><p class="secondary-label">FIAP · Em andamento</p></div>
-          <p class="row-description">Base em programação com Java e Python, orientação a objetos, banco de dados, desenvolvimento web e modelagem de processos.</p>
+          <p class="row-period">Cursando · Conclusão prevista em 2031</p>
+          <div><h3>Ciência da<br>Computação</h3><p class="secondary-label">FIAP · Bacharelado</p></div>
+          <p class="row-description">Base em programação, algoritmos e estruturas de dados, orientação a objetos, banco de dados e desenvolvimento web.</p>
           <p class="row-category align-right">Graduação</p>
         </article>
         <article class="education-row grid-four ruled-row">
@@ -154,9 +171,15 @@
           <p class="row-category align-right">Aprendizado contínuo</p>
         </article>
         <article class="education-row grid-four ruled-row">
+          <p class="row-period">Tecnologias</p>
+          <h3>Stack</h3>
+          <p class="row-description">Python, Java e C# · AWS · MySQL · HTML, CSS e Streamlit · Git e GitHub.</p>
+          <p class="row-category align-right">Habilidades</p>
+        </article>
+        <article class="education-row grid-four ruled-row">
           <p class="row-period">Comunicação</p>
-          <h3>Português<br>& inglês</h3>
-          <p class="row-description">Fluência nos dois idiomas para estudar, consultar documentação e colaborar com pessoas de diferentes contextos.</p>
+          <h3>Idiomas</h3>
+          <p class="row-description">Português nativo e inglês fluente, para estudar, ler documentação e colaborar. Italiano e mandarim em nível básico.</p>
           <p class="row-category align-right">Idiomas</p>
         </article>
       </section>
@@ -170,7 +193,7 @@
           </div>
           <div class="grid-four contact-links">
             <span class="index-label">Me encontre por aqui</span>
-            <div class="social-links"><a class="text-link" href="https://github.com/RodrigoBeierstdt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/rodrigo-beierstdt-7327ab322" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+            <div class="social-links"><a class="text-link" href="https://github.com/RodrigoBeierstdt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/rodrigo-beierstdt-7327ab322" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="./Curriculo-Rodrigo-Beierstdt.pdf" download>Currículo (PDF) <span aria-hidden="true">↓</span></a></div>
             <a class="email-link" href="mailto:rodrigobeierstdtcosta@gmail.com">rodrigobeierstdtcosta<wbr>@gmail.com <span aria-hidden="true">↗</span></a>
           </div>
         </div>
